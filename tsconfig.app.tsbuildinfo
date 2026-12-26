@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/audio/encoders.ts","./src/audio/engine.ts","./src/audio/types.ts","./src/components/cliptimeline.tsx","./src/components/exportmodal.tsx","./src/components/waveformeditor.tsx"],"version":"5.8.3"}
