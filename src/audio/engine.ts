@@ -126,63 +126,6 @@ export function cutAudioBuffer(buffer: AudioBuffer, startSec: number, endSec: nu
 }
 
 /**
- * Bass-preserving center-channel vocal reduction (Karaoke mode).
- * Keeps frequencies below ~180 Hz intact so kick & bass stay punchy,
- * while subtracting centered vocals above 180 Hz.
- */
-export function createKaraokeBuffer(buffer: AudioBuffer): AudioBuffer {
-  const ctx = getAudioContext();
-  const sampleRate = buffer.sampleRate;
-  const length = buffer.length;
-  const numChannels = buffer.numberOfChannels;
-
-  const out = ctx.createBuffer(numChannels, length, sampleRate);
-
-  if (numChannels < 2) {
-    // Mono audio cannot be phase-cancelled; copy as-is
-    out.getChannelData(0).set(buffer.getChannelData(0));
-    return out;
-  }
-
-  const leftIn = buffer.getChannelData(0);
-  const rightIn = buffer.getChannelData(1);
-  const leftOut = out.getChannelData(0);
-  const rightOut = out.getChannelData(1);
-
-  // Simple 1-pole lowpass crossover at 180 Hz
-  const cutoff = 180;
-  const rc = 1 / (2 * Math.PI * cutoff);
-  const dt = 1 / sampleRate;
-  const alpha = dt / (rc + dt);
-
-  let lowL = 0;
-  let lowR = 0;
-
-  for (let i = 0; i < length; i++) {
-    const l = leftIn[i];
-    const r = rightIn[i];
-
-    lowL += alpha * (l - lowL);
-    lowR += alpha * (r - lowR);
-
-    const hiL = l - lowL;
-    const hiR = r - lowR;
-
-    // Subtract centered vocal band (hiL - hiR), blend with preserved bass
-    const side = (hiL - hiR) * 0.85;
-    leftOut[i] = Math.max(-1, Math.min(1, lowL + side));
-    rightOut[i] = Math.max(-1, Math.min(1, lowR - side));
-  }
-
-  // Copy any extra channels unchanged
-  for (let c = 2; c < numChannels; c++) {
-    out.getChannelData(c).set(buffer.getChannelData(c));
-  }
-
-  return out;
-}
-
-/**
  * Splits an AudioBuffer at splitSec into two AudioBuffers.
  */
 export function splitAudioBuffer(buffer: AudioBuffer, splitSec: number): [AudioBuffer, AudioBuffer] {
@@ -235,7 +178,7 @@ export async function mergeClipsToBuffer(
     const startTime = startTimes[i];
 
     const source = offline.createBufferSource();
-    source.buffer = clip.karaoke ? createKaraokeBuffer(clip.buffer) : clip.buffer;
+    source.buffer = clip.buffer;
 
     const gainNode = offline.createGain();
     const baseGain = clip.gain;
