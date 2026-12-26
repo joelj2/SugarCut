@@ -31,14 +31,14 @@ export const WaveformEditor: React.FC<WaveformEditorProps> = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [dragMode, setDragMode] = useState<DragMode>('none');
   const dragAnchorRef = useRef<number>(0);
-  const [containerWidth, setContainerWidth] = useState<number>(800);
+  const [containerWidth, setContainerWidth] = useState<number>(320);
 
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        setContainerWidth(Math.max(300, Math.floor(entry.contentRect.width)));
+        setContainerWidth(Math.max(200, Math.floor(entry.contentRect.width)));
       }
     });
     observer.observe(el);
@@ -46,7 +46,7 @@ export const WaveformEditor: React.FC<WaveformEditorProps> = ({
   }, []);
 
   const canvasWidth = Math.max(containerWidth, Math.floor(containerWidth * zoom));
-  const canvasHeight = 200;
+  const canvasHeight = containerWidth < 520 ? 156 : 184;
 
   const timeToX = useCallback(
     (t: number) => (duration > 0 ? (t / duration) * canvasWidth : 0),

@@ -613,7 +613,7 @@ export function App() {
 
   return (
     <div
-      className="min-h-screen bg-[#0d0d0f] text-[#f4f4f6] flex flex-col"
+      className="min-h-[100dvh] bg-[#0d0d0f] text-[#f4f4f6] flex flex-col overflow-x-hidden"
       onDragOver={(e) => {
         e.preventDefault();
         setIsDraggingOver(true);
@@ -643,32 +643,31 @@ export function App() {
 
       {/* Minimal Top Bar */}
       <header className="border-b border-[#1d1d24] bg-[#0d0d0f]/90 backdrop-blur sticky top-0 z-30">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3.5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#ff5c35] text-white shadow-sm">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 sm:px-5 py-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#ff5c35] text-white shadow-sm">
               <AudioWaveform className="h-4 w-4" />
             </div>
-            <span className="text-base font-semibold tracking-tight">SugarCut</span>
-            {/* <span className="hidden sm:inline-block rounded-md border border-[#23232a] bg-[#141419] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#8e8e9a]">
-              Local Studio
-            </span> */}
+            <span className="text-sm sm:text-base font-semibold tracking-tight truncate">SugarCut</span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => void startRecording()}
               title={isRecording ? 'Stop Recording' : 'Record from Microphone'}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-2 text-xs font-medium transition cursor-pointer ${
                 isRecording
                   ? 'border-red-500/60 bg-red-500/20 text-red-300 animate-pulse'
                   : 'border-[#23232a] bg-[#141419] text-[#e4e4ea] hover:border-[#343440] hover:bg-[#1c1c22]'
               }`}
             >
               <Mic className={`h-3.5 w-3.5 ${isRecording ? 'text-red-400' : 'text-[#ff5c35]'}`} />
-              {isRecording
-                ? `Stop ${String(Math.floor(recordingSec / 60)).padStart(2, '0')}:${String(recordingSec % 60).padStart(2, '0')}`
-                : 'Record'}
+              <span className={isRecording ? 'inline font-mono' : 'hidden sm:inline'}>
+                {isRecording
+                  ? `${String(Math.floor(recordingSec / 60)).padStart(2, '0')}:${String(recordingSec % 60).padStart(2, '0')}`
+                  : 'Record'}
+              </span>
             </button>
 
             {clips.length > 0 && (
@@ -702,10 +701,10 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setExportOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5c35] px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#ff6e4a] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5c35] px-3 sm:px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#ff6e4a] cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" />
-                  Export
+                  <span>Export</span>
                 </button>
               </>
             )}
@@ -714,7 +713,7 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-5 py-6">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-3 sm:px-5 py-4 sm:py-5">
         {errorMsg && (
           <div className="mb-4 flex items-center justify-between rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-xs text-red-300">
             <span>{errorMsg}</span>
@@ -732,7 +731,7 @@ export function App() {
           /* Minimal Dropzone Empty State */
           <div
             onClick={() => fileInputRef.current?.click()}
-            className={`group flex flex-col items-center justify-center rounded-2xl border border-dashed p-12 text-center transition cursor-pointer ${isDraggingOver
+            className={`group flex flex-col items-center justify-center rounded-2xl border border-dashed p-6 sm:p-12 text-center transition cursor-pointer ${isDraggingOver
                 ? 'border-[#ff5c35] bg-[#ff5c35]/5'
                 : 'border-[#282832] bg-[#121216] hover:border-[#3a3a48]'
               }`}
@@ -805,9 +804,9 @@ export function App() {
           <div className="space-y-4">
             {/* Top Mode & Info Strip */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                 {clips.length > 1 && (
-                  <div className="inline-flex rounded-lg border border-[#23232a] bg-[#121216] p-0.5 text-xs">
+                  <div className="inline-flex shrink-0 rounded-lg border border-[#23232a] bg-[#121216] p-0.5 text-xs">
                     <button
                       type="button"
                       onClick={() => {
@@ -841,7 +840,7 @@ export function App() {
                   </div>
                 )}
 
-                <span className="text-xs font-medium text-[#d4d4dc] truncate max-w-[260px]">
+                <span className="text-xs font-medium text-[#d4d4dc] truncate min-w-0">
                   {previewMix ? 'Merged Mix Preview' : activeClip?.name}
                 </span>
               </div>
@@ -883,7 +882,7 @@ export function App() {
             )}
 
             {/* Transport & Edit Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#23232a] bg-[#121216] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 rounded-xl border border-[#23232a] bg-[#121216] p-3 sm:p-3.5">
               {/* Transport */}
               <div className="flex items-center gap-2">
                 <button
@@ -961,7 +960,7 @@ export function App() {
                     Δ {formatTime(Math.max(0, selection.end - selection.start))}
                   </span>
 
-                  <div className="hidden md:flex items-center gap-1 pl-1 border-l border-[#23232a]">
+                  <div className="flex items-center gap-1 pl-1 border-l border-[#23232a]">
                     {[15, 30, 60].map((sec) => (
                       <button
                         key={sec}
@@ -979,13 +978,13 @@ export function App() {
 
               {/* Edit Actions */}
               {!previewMix && (
-                <div className="flex items-center gap-2">
+                <div className="flex w-full sm:w-auto items-center gap-2">
                   <button
                     type="button"
                     disabled={!canEditSelection}
                     onClick={handleTrim}
                     title="Keep only selected region"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#272730] bg-[#18181f] px-3 py-2 text-xs font-medium text-[#e4e4ea] transition hover:border-[#ff5c35]/60 hover:text-white disabled:opacity-35 cursor-pointer disabled:cursor-default"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#272730] bg-[#18181f] px-3 py-2 text-xs font-medium text-[#e4e4ea] transition hover:border-[#ff5c35]/60 hover:text-white disabled:opacity-35 cursor-pointer disabled:cursor-default"
                   >
                     <Crop className="h-3.5 w-3.5 text-[#ff5c35]" />
                     Trim
@@ -996,7 +995,7 @@ export function App() {
                     disabled={!canEditSelection}
                     onClick={handleCut}
                     title="Delete selected region and splice"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#272730] bg-[#18181f] px-3 py-2 text-xs font-medium text-[#e4e4ea] transition hover:border-[#ff5c35]/60 hover:text-white disabled:opacity-35 cursor-pointer disabled:cursor-default"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#272730] bg-[#18181f] px-3 py-2 text-xs font-medium text-[#e4e4ea] transition hover:border-[#ff5c35]/60 hover:text-white disabled:opacity-35 cursor-pointer disabled:cursor-default"
                   >
                     <Scissors className="h-3.5 w-3.5 text-[#ff5c35]" />
                     Cut
@@ -1006,7 +1005,7 @@ export function App() {
                     type="button"
                     onClick={handleSplit}
                     title="Split clip at playhead"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#272730] bg-[#18181f] px-3 py-2 text-xs font-medium text-[#e4e4ea] transition hover:border-[#ff5c35]/60 hover:text-white cursor-pointer"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#272730] bg-[#18181f] px-3 py-2 text-xs font-medium text-[#e4e4ea] transition hover:border-[#ff5c35]/60 hover:text-white cursor-pointer"
                   >
                     <SplitSquareHorizontal className="h-3.5 w-3.5 text-[#ff5c35]" />
                     Split

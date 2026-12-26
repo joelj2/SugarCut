@@ -136,7 +136,11 @@ export const ClipTimeline: React.FC<ClipTimelineProps> = ({
                 setDragOverId(null);
               }}
               onClick={() => onSelectClip(clip.id)}
-              className={`group relative flex min-w-[200px] max-w-[240px] flex-col justify-between rounded-lg border p-3 transition cursor-pointer ${
+              className={`group relative flex flex-col justify-between rounded-lg border p-3 transition cursor-pointer ${
+                clips.length === 1
+                  ? 'w-full sm:w-auto sm:min-w-[200px] sm:max-w-[240px]'
+                  : 'min-w-[185px] max-w-[220px] shrink-0'
+              } ${
                 draggedId === clip.id ? 'opacity-45' : ''
               } ${
                 dragOverId === clip.id
@@ -240,8 +244,8 @@ export const ClipTimeline: React.FC<ClipTimelineProps> = ({
 
       {/* Active Clip Polish (Fade In, Fade Out, Volume) */}
       {activeClip && (
-        <div className="flex flex-wrap items-center gap-6 border-t border-[#1e1e24] pt-3 text-xs text-[#9c9ca8]">
-          <span className="font-medium text-[#d4d4dc] truncate max-w-[180px]">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-[#1e1e24] pt-3 text-xs text-[#9c9ca8]">
+          <span className="font-medium text-[#d4d4dc] truncate w-full sm:w-auto sm:max-w-[180px]">
             Clip FX: {activeClip.name}
           </span>
 
