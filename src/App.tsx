@@ -22,6 +22,7 @@ import type { AudioClip, SelectionRange } from './audio/types';
 import {
   computePeaks,
   createClipFromBuffer,
+  createKaraokeBuffer,
   cutAudioBuffer,
   decodeAudioFile,
   formatTime,
@@ -180,8 +181,11 @@ export function App() {
       const clampedStart =
         startAt >= displayBuffer.duration - 0.02 ? 0 : Math.max(0, startAt);
 
-      const source = ctx.createBufferSource();
-      source.buffer = displayBuffer;
+    const source = ctx.createBufferSource();
+    source.buffer =
+      !previewMix && activeClip?.karaoke
+        ? createKaraokeBuffer(displayBuffer)
+        : displayBuffer;
 
       const gainNode = ctx.createGain();
       if (!previewMix && activeClip) {
@@ -378,6 +382,7 @@ export function App() {
     updated.fadeIn = Math.min(activeClip.fadeIn, trimmed.duration / 2);
     updated.fadeOut = Math.min(activeClip.fadeOut, trimmed.duration / 2);
     updated.gain = activeClip.gain;
+    updated.karaoke = activeClip.karaoke;
 
     const nextClips = clips.map((c) => (c.id === activeClip.id ? updated : c));
     pushHistory(nextClips, updated.id);
@@ -399,6 +404,7 @@ export function App() {
     updated.fadeIn = Math.min(activeClip.fadeIn, cut.duration / 2);
     updated.fadeOut = Math.min(activeClip.fadeOut, cut.duration / 2);
     updated.gain = activeClip.gain;
+    updated.karaoke = activeClip.karaoke;
 
     const nextClips = clips.map((c) => (c.id === activeClip.id ? updated : c));
     pushHistory(nextClips, updated.id);
@@ -583,8 +589,11 @@ export function App() {
 
   const handleUpdateClip = (
     id: string,
-    patch: Partial<Pick<AudioClip, 'fadeIn' | 'fadeOut' | 'gain'>>
+    patch: Partial<Pick<AudioClip, 'fadeIn' | 'fadeOut' | 'gain' | 'karaoke'>>
   ) => {
+    if (patch.karaoke !== undefined && isPlaying && id === activeClipId && !previewMix) {
+      stopPlayback();
+    }
     setClips((prev) => prev.map((c) => (c.id === id ? { ...c, ...patch } : c)));
   };
 

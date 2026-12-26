@@ -5,6 +5,7 @@ import {
   Copy,
   GripVertical,
   Layers,
+  MicOff,
   Plus,
   Trash2,
   Volume2,
@@ -21,7 +22,7 @@ interface ClipTimelineProps {
   onReorderClip: (fromId: string, toId: string) => void;
   onDuplicateClip: (id: string) => void;
   onDeleteClip: (id: string) => void;
-  onUpdateClip: (id: string, patch: Partial<Pick<AudioClip, 'fadeIn' | 'fadeOut' | 'gain'>>) => void;
+  onUpdateClip: (id: string, patch: Partial<Pick<AudioClip, 'fadeIn' | 'fadeOut' | 'gain' | 'karaoke'>>) => void;
   onCrossfadeChange: (val: number) => void;
   onAddFilesClick: () => void;
   onMergeAll: () => void;
@@ -303,6 +304,27 @@ export const ClipTimeline: React.FC<ClipTimelineProps> = ({
               {Math.round(activeClip.gain * 100)}%
             </span>
           </label>
+
+          <button
+            type="button"
+            disabled={activeClip.buffer.numberOfChannels < 2}
+            onClick={() =>
+              onUpdateClip(activeClip.id, { karaoke: !activeClip.karaoke })
+            }
+            title={
+              activeClip.buffer.numberOfChannels < 2
+                ? 'Karaoke requires a stereo track'
+                : 'Reduce centered vocals (preserves bass)'
+            }
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer disabled:opacity-35 disabled:cursor-default ${
+              activeClip.karaoke
+                ? 'border-[#ff5c35] bg-[#ff5c35]/15 text-[#ff7a59]'
+                : 'border-[#272730] bg-[#18181f] text-[#b4b4c0] hover:text-white'
+            }`}
+          >
+            <MicOff className="h-3.5 w-3.5" />
+            Karaoke
+          </button>
         </div>
       )}
     </div>

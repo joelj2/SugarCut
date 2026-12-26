@@ -6,6 +6,7 @@ export interface AudioClip {
   fadeIn: number; // seconds
   fadeOut: number; // seconds
   gain: number; // linear multiplier, default 1.0
+  karaoke?: boolean; // bass-preserving center-vocal reduction
 }
 
 export type ExportFormat = 'wav' | 'mp3';
